@@ -8,12 +8,10 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class CategoryService
-{
+public class CategoryService {
     private final CategoryRepository categoryRepository;
 
-    public CategoryService(CategoryRepository categoryRepository)
-    {
+    public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
     }
 
@@ -27,8 +25,7 @@ public class CategoryService
         return category.orElse(null);
     }
 
-    public Category create(Category category)
-    {
+    public Category create(Category category) {
         category.setCategoryId(0);
         return categoryRepository.save(category);
     }
@@ -40,8 +37,7 @@ public class CategoryService
         return categoryRepository.save(existing);
     }
 
-    public void delete(int categoryId)
-    {
+    public void delete(int categoryId) {
         categoryRepository.deleteById(categoryId);
     }
 }
