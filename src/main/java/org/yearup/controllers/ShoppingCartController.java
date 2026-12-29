@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
@@ -47,6 +48,9 @@ public class ShoppingCartController {
 
     @PutMapping("products/{id}")
     public ShoppingCart updateQuantity(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem item) {
+        if (item.getQuantity() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
         int userId = getUserId(principal);
         return shoppingCartService.updateQuantity(userId, id, item.getQuantity());
     }
