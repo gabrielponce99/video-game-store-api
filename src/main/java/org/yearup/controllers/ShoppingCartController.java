@@ -6,6 +6,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ProductService;
 import org.yearup.service.ShoppingCartService;
@@ -48,14 +49,14 @@ public class ShoppingCartController {
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
+    @PutMapping("products/{id}")
+    public ShoppingCart updateQuantity(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem item) {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+        return shoppingCartService.updateQuantity(userId, id, item.getQuantity());
+    }
 
-    // add a PUT method to update an existing product in the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
-
-
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
     @DeleteMapping("")
     public ShoppingCart clearCart(Principal principal) {
         String userName = principal.getName();
@@ -63,5 +64,4 @@ public class ShoppingCartController {
         int userId = user.getId();
         return shoppingCartService.clearCart(userId);
     }
-
 }
