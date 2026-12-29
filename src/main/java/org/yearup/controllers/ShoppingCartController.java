@@ -31,9 +31,7 @@ public class ShoppingCartController {
 
     @GetMapping("")
     public ShoppingCart getCart(Principal principal) {
-        String userName = principal.getName();
-        User user = userService.getByUserName(userName);
-        int userId = user.getId();
+        int userId = getUserId(principal);
         return shoppingCartService.getByUserId(userId);
     }
 
@@ -42,26 +40,26 @@ public class ShoppingCartController {
         if (productService.getById(id) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
-        String userName = principal.getName();
-        User user = userService.getByUserName(userName);
-        int userId = user.getId();
+        int userId = getUserId(principal);
         ShoppingCart cart = shoppingCartService.addProduct(userId, id);
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
     @PutMapping("products/{id}")
     public ShoppingCart updateQuantity(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem item) {
-        String userName = principal.getName();
-        User user = userService.getByUserName(userName);
-        int userId = user.getId();
+        int userId = getUserId(principal);
         return shoppingCartService.updateQuantity(userId, id, item.getQuantity());
     }
 
     @DeleteMapping("")
     public ShoppingCart clearCart(Principal principal) {
+        int userId = getUserId(principal);
+        return shoppingCartService.clearCart(userId);
+    }
+
+    private int getUserId(Principal principal) {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
-        int userId = user.getId();
-        return shoppingCartService.clearCart(userId);
+        return user.getId();
     }
 }
