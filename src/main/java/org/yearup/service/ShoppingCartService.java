@@ -1,10 +1,12 @@
 package org.yearup.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
+import org.yearup.repository.ProductRepository;
 import org.yearup.repository.ShoppingCartRepository;
 
 import java.util.List;
@@ -15,10 +17,12 @@ public class ShoppingCartService {
     // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
+    private final ProductRepository productRepository;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService, ProductRepository productRepository) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
+        this.productRepository = productRepository;
     }
 
     public ShoppingCart getByUserId(int userId) {
@@ -49,6 +53,12 @@ public class ShoppingCartService {
 
         shoppingCartRepository.save(cartItem);
 
+        return getByUserId(userId);
+    }
+
+    @Transactional
+    public ShoppingCart clearCart(int userId) {
+        shoppingCartRepository.deleteByUserId(userId);
         return getByUserId(userId);
     }
 
