@@ -37,7 +37,7 @@ You need Java 17, MySQL and IntelliJ.
    with your MySQL password. The username is `root` unless you set `DB_USERNAME`.
 4. Run `ECommerceApplication.java`.
 5. Open `http://localhost:8080/categories` to check that it works.
-6. Open the website: TODO, explain how you start it.
+6. Open the website: http://localhost:63342/capstone-client-videogamestore/#
 
 To try every request, import `insomnia-collection.yaml` into Insomnia and run
 the **0 - Setup** folder first.
