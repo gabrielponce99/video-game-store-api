@@ -22,4 +22,9 @@ public class ProfileService {
         Optional<Profile> profile = profileRepository.findById(userId);
         return profile.orElse(null);
     }
+
+    public Profile update(int userId, Profile profile) {
+        profile.setUserId(userId);
+        return profileRepository.save(profile);
+    }
 }
