@@ -1,21 +1,24 @@
 # Video Game Store API
 
 The backend of an online video game store, built with **Java and Spring Boot**.
-The store's website uses it to show categories and to search for products,
-and admins use it to manage the catalog.
+Shoppers can search for products, fill a cart, update their profile and check
+out. Admins manage the catalog.
 
-I started from an existing project. I built the category endpoints, fixed two
-product bugs, and wrote unit tests for both fixes.
+I started from an existing project. I built the category, cart, profile and
+checkout endpoints, fixed two product bugs, and wrote unit tests for both fixes.
 
 ## Features
 
 - Browse all categories, or the products in one category
 - Search products by category, price range and subcategory
 - Register and log in with a JWT token
+- Add products to a cart, change their quantities and clear it
+- See and update your own profile
+- Check out: the cart becomes an order, all or nothing
 - Only admins can add, change or delete categories and products
 - Clear status codes, like `404` when a category doesn't exist
 
-## Category endpoints
+## Endpoints I built
 
 | Method | URL | Who | Success |
 |---|---|---|---|
@@ -25,6 +28,13 @@ product bugs, and wrote unit tests for both fixes.
 | POST | `/categories` | Admin | 201 |
 | PUT | `/categories/{id}` | Admin | 200 |
 | DELETE | `/categories/{id}` | Admin | 204 |
+| GET | `/cart` | Logged in | 200 |
+| POST | `/cart/products/{id}` | Logged in | 201 |
+| PUT | `/cart/products/{id}` | Logged in | 200 |
+| DELETE | `/cart` | Logged in | 200 |
+| GET | `/profile` | Logged in | 200 |
+| PUT | `/profile` | Logged in | 200 |
+| POST | `/orders` | Logged in | 201 |
 
 ## How to run it
 
@@ -37,7 +47,9 @@ You need Java 17, MySQL and IntelliJ.
    with your MySQL password. The username is `root` unless you set `DB_USERNAME`.
 4. Run `ECommerceApplication.java`.
 5. Open `http://localhost:8080/categories` to check that it works.
-6. Open the website: http://localhost:63342/capstone-client-videogamestore/#
+6. Keep the API running. In IntelliJ, open
+   [`capstone-client-videogamestore/index.html`](capstone-client-videogamestore/index.html)
+   and click a browser icon in the top-right corner of the editor.
 
 To try every request, import `insomnia-collection.yaml` into Insomnia and run
 the **0 - Setup** folder first.
@@ -62,6 +74,11 @@ that aren't featured are returned too.
 
 ## Screenshots
 
+### The JUnit tests
+
+![bug-01-test.png](bug-01-test/img.png)
+![bug-02-test.png](images/bug-02-test.png)
+
 ### The website
 
 ![raw-data-website.png](images/raw-data-website.png)
@@ -75,11 +92,11 @@ that aren't featured are returned too.
 
 ![phase-2-bug-fixes.png](images/phase-2-bug-fixes.png)
 
-## Future versions
+![phase-3-shopping-cart.png](images/phase-3-shopping-cart.png)
 
-1. **Shopping cart:** add products, change quantities and clear the cart
-2. **Checkout:** turn the cart into an order
-3. **User profile:** let shoppers see and update their information
+![phase-4-user-profile.png](images/phase-4-user-profile.png)
+
+![phase-5-checkout.png](images/phase-5-checkout.png)
 
 Made by Gabriel Ponce for the [Java Academy](https://craigmckeachie.github.io/java-academy-docs/).
 
