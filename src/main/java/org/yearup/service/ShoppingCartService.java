@@ -6,7 +6,6 @@ import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
-import org.yearup.repository.ProductRepository;
 import org.yearup.repository.ShoppingCartRepository;
 
 import java.util.List;
@@ -15,12 +14,10 @@ import java.util.List;
 public class ShoppingCartService {
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
-    private final ProductRepository productRepository;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService, ProductRepository productRepository) {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
-        this.productRepository = productRepository;
     }
 
     public ShoppingCart getByUserId(int userId) {
