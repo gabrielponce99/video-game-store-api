@@ -76,7 +76,7 @@ that aren't featured are returned too.
 
 ### The JUnit tests
 
-![bug-01-test.png](bug-01-test/img.png)
+![bug-01-test.png](images/bug-01-test.png)
 ![bug-02-test.png](images/bug-02-test.png)
 
 ### The website
